@@ -1,4 +1,5 @@
 import sys
+from collections import Counter
 
 TRACK = "roygbvroygbv"
 
@@ -18,6 +19,16 @@ def get_distance_from_program(program: str, starting_waypoint: str = "r") -> int
     return travelled_distance
 
 
+def get_distance_maxxed_program(program: str) -> str:
+    # Assume we're starting from a red waypoint
+    maximizing_sequence = TRACK[6:0:-1]
+    waypoint_count = Counter(program)
+    maximized_program = ""
+    for waypoint in maximizing_sequence:
+        maximized_program += waypoint * waypoint_count[waypoint]
+    return maximized_program
+
+
 if __name__ == "__main__":
     filename = sys.argv[1] if len(sys.argv) > 1 else "input.txt"
     with open(filename, "r") as f:
@@ -25,4 +36,8 @@ if __name__ == "__main__":
         print(
             "Starting at a red waypoint, what distance would the program cause the robot to travel?"
         )
-        print(get_distance_from_program(program, starting_waypoint="r"))
+        print(get_distance_from_program(program))
+        print(
+            "Starting at a red waypoint, what distance would the rearranged program cause the robot to travel?"
+        )
+        print(get_distance_from_program(get_distance_maxxed_program(program)))
