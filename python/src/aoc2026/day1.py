@@ -17,7 +17,7 @@ def main(f: TextIO, mode: Mode = Mode.GREATEST) -> int:
             counter[_id] += 1
         else:
             counter[_id] = 1
-    reverse = (mode == Mode.GREATEST)  # True for greatest, False for least
+    reverse = mode == Mode.GREATEST  # True for greatest, False for least
     sorted_counter = sorted(counter.items(), key=lambda x: x[1], reverse=reverse)
     print(f"The first five elements: {sorted_counter[:5]}")
     # assume no ties; no tie-breaker specified in the prompt
