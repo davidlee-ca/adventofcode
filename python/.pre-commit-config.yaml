@@ -16,4 +16,3 @@ repos:
   rev: v1.0.0
   hooks:
     - id: ty
-      args: [--project, python]  # by default, ty runs from the repo root
