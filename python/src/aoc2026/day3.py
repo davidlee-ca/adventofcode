@@ -1,5 +1,6 @@
 import sys
 
+
 def parse_input(input: str) -> set[tuple[int, int]]:
     result = set()
     for row, line in enumerate(input.splitlines()):
@@ -7,6 +8,7 @@ def parse_input(input: str) -> set[tuple[int, int]]:
             if char == "#":
                 result.add((row, col))
     return result
+
 
 def count_straight_squares(points: set[tuple[int, int]]) -> int:
     result = 0
@@ -39,5 +41,9 @@ if __name__ == "__main__":
     with open(filename, "r") as f:
         raw_input = f.read().strip()
         parsed_input = parse_input(raw_input)
-        print(f"There are {count_straight_squares(parsed_input)} straight squares in the input.")
-        print(f"There are {count_all_squares(parsed_input)} squares, straight or rotated, in the input.")
+        print(
+            f"There are {count_straight_squares(parsed_input)} straight squares in the input."
+        )
+        print(
+            f"There are {count_all_squares(parsed_input)} squares, straight or rotated, in the input."
+        )

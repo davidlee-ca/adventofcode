@@ -1,5 +1,6 @@
-import aoc2026.day2
 import pytest
+
+import aoc2026.day2
 
 """
 Using ^ to mark the robot's current position, suppose the robot had a program of obbvb:

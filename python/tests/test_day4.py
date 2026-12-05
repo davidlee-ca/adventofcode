@@ -1,5 +1,6 @@
-import aoc2026.day4
 import pytest
+
+import aoc2026.day4
 
 EXAMPLES = [
     ("rgbrgbrgbr", 3),

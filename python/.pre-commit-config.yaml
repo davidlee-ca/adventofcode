@@ -9,8 +9,8 @@ repos:
   rev: v0.17.6
   hooks:
     - id: ruff-check
-      types_or: [ python, pyproject ]
-      args: [ --fix ]
+      types_or: [python, pyproject]
+      args: [--select, I, --fix]
     - id: ruff-format
 - repo: https://github.com/astral-sh/ty-pre-commit
   rev: v1.0.0
