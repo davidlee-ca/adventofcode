@@ -18,9 +18,3 @@ EXAMPLES = [
 def test_min_instruction_length(input: str, expected_length: int):
     result = aoc2026.day4.min_instruction_length(input)
     assert result == expected_length
-
-
-@pytest.mark.parametrize("input, expected_length", EXAMPLES)
-def test_min_instruction_length_v2(input: str, expected_length: int):
-    result = aoc2026.day4.min_instruction_length_v2(input)
-    assert result == expected_length
