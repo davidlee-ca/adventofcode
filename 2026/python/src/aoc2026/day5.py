@@ -1,6 +1,6 @@
 import re
 import sys
-from typing import Iterable
+from collections.abc import Sequence
 
 
 def press_button(button: str, cur_value: int) -> int:
@@ -23,20 +23,32 @@ def press_button(button: str, cur_value: int) -> int:
         new_value = int(str(cur_value).replace(s.group(1), s.group(2)))
     else:
         raise ValueError("Invalid button", button)
+    # Part 2: no-op if more than four digits
+    if new_value > 9999:
+        new_value = cur_value
     return new_value
 
 
-def get_possible_numbers(buttons: Iterable[str], starting_value: int) -> set[int]:
+def get_possible_numbers(buttons: Sequence[str], starting_value: int) -> set[int]:
     return {press_button(button, starting_value) for button in buttons}
+
+
+def sum_of_possible_numbers(input: str, max_iter=3) -> int:
+    buttons = input.split(" ")
+    result = {0}
+    for i in range(max_iter):
+        new_result = set.union(*(get_possible_numbers(buttons, s) for s in result))
+        if new_result == result:
+            print(f"Steady state reached in {i + 1} iterations")
+            break
+        result = new_result
+    return sum(result)
 
 
 if __name__ == "__main__":
     filename = sys.argv[1] if len(sys.argv) > 1 else "input.txt"
     with open(filename, "r") as f:
-        buttons = f.read().strip().split(" ")
+        buttons = f.read().strip()
 
-    result = {0}
-    for _ in range(3):
-        result = set.union(*(get_possible_numbers(buttons, s) for s in result))
-        print(sorted(list(result)))
-    print(f"Part 1: {sum(result)}")
+    print(f"Part 1: {sum_of_possible_numbers(buttons)}")
+    print(f"Part 2: {sum_of_possible_numbers(buttons, 1000)}")
