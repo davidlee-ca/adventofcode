@@ -2,7 +2,6 @@ import sys
 
 
 def min_instruction_length(barcode: str) -> int:
-    # second attempt, based on grouping every xth character
     for i in range(1, len(barcode) + 1):
         groups = (set(barcode[j::i]) - {"?"} for j in range(i))
         if all(len(group) <= 1 for group in groups):
@@ -12,7 +11,7 @@ def min_instruction_length(barcode: str) -> int:
 
 if __name__ == "__main__":
     filename = sys.argv[1] if len(sys.argv) > 1 else "input.txt"
-    total_instructions = 0  # total number of instructions required
+    total_instructions = 0
     with open(filename, "r") as f:
         concatenated_input = ""
         for line in f:
